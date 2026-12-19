@@ -1,0 +1,123 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import NarrowPage from '@/components/NarrowPage.astro';
+import type { Breadcrumb } from '@/types';
+
+const pageTitle = 'Tracklister';
+const description =
+  'A macOS app that finds the tracklist of a DJ set: drop in a recording and get every song with its timestamp.';
+
+const breadcrumbs: Breadcrumb[] = [
+  {
+    title: 'Projects',
+    href: '/projects',
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={description}>
+  <NarrowPage pageTitle={pageTitle} breadcrumbs={breadcrumbs}>
+    <div class="links">
+      <span>Coming soon to the Mac App Store</span>
+      <a href="/projects/tracklister/privacy-policy">Privacy Policy</a>
+    </div>
+
+    <a
+      class="screenshot-link"
+      href="/projects/tracklister/screenshot-1-dark.png"
+      onclick="this.href = this.querySelector('img').currentSrc"
+      target="_blank"
+      rel="noopener"
+    >
+      <picture>
+        <source
+          srcset="/projects/tracklister/screenshot-1-dark.png"
+          media="(prefers-color-scheme: dark)"
+        />
+        <img
+          class="screenshot"
+          src="/projects/tracklister/screenshot-1-light.png"
+          alt="Tracklister overview: drop a set onto the window, see every song with its start time and tempo, click a song to play the set from there, and copy the tracklist as plain text."
+          width="2880"
+          height="1800"
+          loading="lazy"
+        />
+      </picture>
+    </a>
+
+    <p>
+      Find out what was played in a DJ set with Tracklister, a macOS app that
+      turns a recording into a tracklist. Drop a set onto the window and the app
+      listens through it, names each song with Shazam, and notes where it
+      starts. You can play the set and jump between songs while the list fills
+      in.
+    </p>
+
+    <h2>Key Features</h2>
+
+    <ul>
+      <li>
+        <strong>Drag and Drop</strong> — Drop a recording onto the window, or choose
+        one from your Mac. Tracklister works with the audio and video files macOS
+        can play.
+      </li>
+      <li>
+        <strong>Timestamped Tracklist</strong> — The app listens to a slice of the
+        file every 30 seconds. Songs appear as they are identified, each with the
+        time it starts in the set.
+      </li>
+      <li>
+        <strong>Made for Mixes</strong> — DJs rarely play a song at its original speed.
+        Where a slice is not recognised, Tracklister tries again at other tempos,
+        and double-checks the songs it is less sure about.
+      </li>
+      <li>
+        <strong>Tempo of Each Song</strong> — See the BPM of every song in the list,
+        and hover over it to compare the original tempo with the one it was played
+        at.
+      </li>
+      <li>
+        <strong>Built-In Player</strong> — Click a song to play the set from there.
+        Skip between songs with the arrow keys or your keyboard's media keys, and
+        see which song is playing as the set moves on.
+      </li>
+      <li>
+        <strong>Copy and Share</strong> — Copy the whole tracklist as plain text,
+        one line per song with its timestamp, ready to paste into a description or
+        a comment. Copy a single song, or open it in Apple Music.
+      </li>
+    </ul>
+
+    <h2>How to Use</h2>
+
+    <ol>
+      <li>Open Tracklister.</li>
+      <li>
+        Drop a DJ set onto the window, or click <strong>Choose File…</strong>
+      </li>
+      <li>
+        Watch the songs appear. Click any of them to play the set from that
+        point.
+      </li>
+      <li>
+        Click <strong>Copy Tracklist</strong> to copy the list with its timestamps.
+      </li>
+    </ol>
+
+    <p>
+      <strong>Privacy & Permissions:</strong> Tracklister only reads the file you
+      give it. To name the songs, it sends short audio fingerprints to Apple's Shazam
+      service; the recording itself is not uploaded. No account is needed.
+    </p>
+
+    <p>
+      <strong>Requirements:</strong> macOS 14 or later and an internet connection.
+    </p>
+
+    <p>
+      Useful for DJs looking for the name of that one song, listeners who want
+      to know what they heard, and anyone publishing a set who needs a tracklist
+      to go with it.
+    </p>
+  </NarrowPage>
+</BaseLayout>

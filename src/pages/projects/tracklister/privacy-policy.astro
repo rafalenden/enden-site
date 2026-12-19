@@ -1,0 +1,110 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import NarrowPage from '@/components/NarrowPage.astro';
+import type { Breadcrumb } from '@/types';
+
+const pageTitle = 'Tracklister: Privacy Policy';
+
+const breadcrumbs: Breadcrumb[] = [
+  {
+    title: 'Projects',
+    href: '/projects',
+  },
+  {
+    title: 'Tracklister',
+    href: '/projects/tracklister',
+  },
+];
+---
+
+<BaseLayout title={pageTitle}>
+  <NarrowPage pageTitle={pageTitle} breadcrumbs={breadcrumbs}>
+    <p>
+      <strong>Last Updated:</strong> December 19, 2026
+    </p>
+
+    <h2>Information We Collect</h2>
+    <p>
+      Tracklister does not send personal information, audio, or usage data to
+      us. No account is required, and we do not operate any server that the app
+      talks to.
+    </p>
+
+    <h2>File Access</h2>
+    <p>
+      Tracklister reads only the files you open in it, by dropping them onto the
+      window or choosing them in the file dialog. Access is read-only: the app
+      does not change, move, or copy your files.
+    </p>
+
+    <h2>Song Recognition</h2>
+    <p>
+      To name the songs in a recording, Tracklister uses Apple's Shazam service
+      through ShazamKit. The app takes short slices of the file and turns each
+      one into an audio signature on your Mac. A signature is a compact
+      fingerprint of the sound, not the audio itself. Only these signatures are
+      sent to Apple; the recording is not uploaded.
+    </p>
+    <p>
+      Apple returns the matching song's details, such as its title, artist, and
+      cover art. Cover images are then loaded from Apple's servers. Apple's
+      handling of these requests is covered by the{' '}
+      <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>.
+    </p>
+
+    <h2>Data Storage</h2>
+    <p>
+      The tracklist is kept in memory while the app is open and is not saved to
+      disk. When you copy a tracklist or a song, it is placed on your clipboard
+      at your request. Tracklister keeps no history of the files you have
+      opened.
+    </p>
+
+    <h2>Permissions</h2>
+    <p>
+      <strong>Files:</strong> Read-only access to the files you select.
+    </p>
+    <p>
+      <strong>Network:</strong> Outgoing connections, used to reach Apple's Shazam
+      service and to load cover art.
+    </p>
+    <p>Tracklister does not use your microphone, camera, or location.</p>
+
+    <h2>Third-Party Services</h2>
+    <p>
+      Tracklister contains no analytics, advertising, or tracking services.
+      Apple's Shazam service is the only service the app contacts. If you choose
+      to open a song in Apple Music, that takes you to Apple's own app or
+      website.
+    </p>
+    <p>
+      This policy covers Tracklister itself. External websites and platform
+      services have their own privacy policies.
+    </p>
+
+    <h2>Data Security</h2>
+    <p>
+      Audio is read and analysed on your device, within the macOS App Sandbox.
+      We do not receive or maintain a server-side copy of your files or
+      tracklists.
+    </p>
+
+    <h2>Children's Privacy</h2>
+    <p>
+      Tracklister does not transmit personal information to us from users of any
+      age, including children under 13.
+    </p>
+
+    <h2>Changes to This Policy</h2>
+    <p>
+      If the app's data handling changes, we will revise this page and update
+      the date above.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      For questions about this policy, contact EndCode Ltd through{' '}
+      <a href="https://enden.com/">enden.com</a>.
+    </p>
+  </NarrowPage>
+</BaseLayout>
