@@ -20,74 +20,118 @@ const breadcrumbs: Breadcrumb[] = [
 <BaseLayout title={pageTitle}>
   <NarrowPage pageTitle={pageTitle} breadcrumbs={breadcrumbs}>
     <p>
-      <strong>Last Updated:</strong> December 19, 2026
+      <strong>Last Updated:</strong> December 30, 2026
+    </p>
+
+    <p>
+      This policy covers the Tracklister app for macOS and the browser extension
+      that comes with it.
     </p>
 
     <h2>Information We Collect</h2>
     <p>
-      Tracklister does not send personal information, audio, or usage data to
-      us. No account is required, and we do not operate any server that the app
-      talks to.
+      None. Tracklister does not send personal information, audio, or usage data
+      to us. No account is required, and there are no analytics, ads, or
+      tracking.
     </p>
 
-    <h2>File Access</h2>
+    <h2>What Tracklister Reads</h2>
     <p>
-      Tracklister reads only the files you open in it, by dropping them onto the
-      window or choosing them in the file dialog. Access is read-only: the app
-      does not change, move, or copy your files.
+      <strong>The app</strong> reads only the files you open in it, by dropping them
+      onto the window or choosing them in the file dialog. It does not change, move,
+      or copy your files.
+    </p>
+    <p>
+      <strong>The extension</strong> works only on soundcloud.com, www.youtube.com,
+      and www.mixcloud.com. There it reads the audio, title, and description of the
+      set you open, to find out which songs are in it. It loads the audio from the
+      site itself and hands it to the app on your Mac. On SoundCloud, the app downloads
+      it. If you are signed in to the site, its own requests carry your sign-in as
+      usual. Tracklister does not store it or pass it on.
     </p>
 
-    <h2>Song Recognition</h2>
+    <h2>What Is Sent, and Where</h2>
+    <ul>
+      <li>
+        <strong>Apple's Shazam:</strong> To name the songs, the app turns short slices
+        of the audio into signatures on your Mac. A signature is a compact fingerprint
+        of the sound, not the audio itself. Only these signatures are sent to Apple,
+        never the recording.
+      </li>
+      <li>
+        <strong>Apple's iTunes Search:</strong> For songs without a cover, the extension
+        sends the artist and title to Apple to find one.
+      </li>
+      <li>
+        <strong>SoundCloud, YouTube, and Mixcloud:</strong> The extension asks the
+        site you are on for the set and its audio. On SoundCloud, it also looks up
+        artists and titles in SoundCloud's own search.
+      </li>
+      <li>
+        <strong>Cover images</strong> are loaded from the servers of Apple and SoundCloud.
+      </li>
+      <li>
+        <strong>GitHub:</strong> The app looks for a new version once a day, and Firefox
+        does the same for the extension. The download and the updates are hosted on
+        GitHub Pages. No information about your music is part of these requests.
+      </li>
+      <li>
+        <strong>Music services</strong> learn of a song only when you click its link.
+      </li>
+    </ul>
     <p>
-      To name the songs in a recording, Tracklister uses Apple's Shazam service
-      through ShazamKit. The app takes short slices of the file and turns each
-      one into an audio signature on your Mac. A signature is a compact
-      fingerprint of the sound, not the audio itself. Only these signatures are
-      sent to Apple; the recording is not uploaded.
-    </p>
-    <p>
-      Apple returns the matching song's details, such as its title, artist, and
-      cover art. Cover images are then loaded from Apple's servers. Apple's
-      handling of these requests is covered by the{' '}
-      <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>.
+      As with any connection, these services see your IP address. They handle
+      the requests under their own policies, such as the{' '}
+      <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a> and
+      the{' '}
+      <a
+        href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+        >GitHub Privacy Statement</a
+      >.
     </p>
 
     <h2>Data Storage</h2>
     <p>
-      The tracklist is kept in memory while the app is open and is not saved to
-      disk. When you copy a tracklist or a song, it is placed on your clipboard
-      at your request. Tracklister keeps no history of the files you have
-      opened.
+      <strong>In your browser:</strong> The extension saves tracklists and your settings
+      in the browser's storage on your Mac, so that a set you open again shows its
+      list at once. You can delete them by removing the extension.
+    </p>
+    <p>
+      <strong>In the app:</strong> The tracklist of a file is kept in memory while
+      the app is open and is not saved to disk. The app keeps no history of the files
+      you have opened. It remembers when each of your browsers last used the extension,
+      to show where it is switched on. Slices of audio from the extension are written
+      to a temporary file while they are read, and then deleted.
+    </p>
+    <p>
+      When you copy a tracklist or a song, it is placed on your clipboard at
+      your request.
     </p>
 
     <h2>Permissions</h2>
-    <p>
-      <strong>Files:</strong> Read-only access to the files you select.
-    </p>
-    <p>
-      <strong>Network:</strong> Outgoing connections, used to reach Apple's Shazam
-      service and to load cover art.
-    </p>
+    <ul>
+      <li>
+        <strong>Files:</strong> Read-only access to the files you select.
+      </li>
+      <li>
+        <strong>Network:</strong> Outgoing connections to the services listed above.
+      </li>
+      <li>
+        <strong>Browser folders:</strong> The app adds a small file to the folders
+        of your browsers, which lets the extension talk to it. It reads nothing else
+        there.
+      </li>
+      <li>
+        <strong>Controlling a browser:</strong> macOS asks for this when you let the
+        app open the page on which you install the extension. It is used for nothing
+        else.
+      </li>
+      <li>
+        <strong>Extension:</strong> Access to the three sites, storage for tracklists
+        and settings, and the connection to the app.
+      </li>
+    </ul>
     <p>Tracklister does not use your microphone, camera, or location.</p>
-
-    <h2>Third-Party Services</h2>
-    <p>
-      Tracklister contains no analytics, advertising, or tracking services.
-      Apple's Shazam service is the only service the app contacts. If you choose
-      to open a song in Apple Music, that takes you to Apple's own app or
-      website.
-    </p>
-    <p>
-      This policy covers Tracklister itself. External websites and platform
-      services have their own privacy policies.
-    </p>
-
-    <h2>Data Security</h2>
-    <p>
-      Audio is read and analysed on your device, within the macOS App Sandbox.
-      We do not receive or maintain a server-side copy of your files or
-      tracklists.
-    </p>
 
     <h2>Children's Privacy</h2>
     <p>
@@ -97,8 +141,8 @@ const breadcrumbs: Breadcrumb[] = [
 
     <h2>Changes to This Policy</h2>
     <p>
-      If the app's data handling changes, we will revise this page and update
-      the date above.
+      If Tracklister's data handling changes, we will revise this page and
+      update the date above.
     </p>
 
     <h2>Contact</h2>

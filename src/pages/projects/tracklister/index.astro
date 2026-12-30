@@ -5,7 +5,7 @@ import type { Breadcrumb } from '@/types';
 
 const pageTitle = 'Tracklister';
 const description =
-  'A macOS app that finds the tracklist of a DJ set: drop in a recording and get every song with its timestamp.';
+  'Finds out what was played in a DJ set: on SoundCloud, YouTube and Mixcloud, or in a recording on your Mac.';
 
 const breadcrumbs: Breadcrumb[] = [
   {
@@ -13,111 +13,152 @@ const breadcrumbs: Breadcrumb[] = [
     href: '/projects',
   },
 ];
+
+interface Screenshot {
+  title: string;
+  caption: string;
+  alt: string;
+  src: string;
+  srcDark?: string;
+  width: number;
+  height: number;
+  kind?: 'window';
+}
+
+const screenshots: Screenshot[] = [
+  {
+    title: 'SoundCloud',
+    caption: 'The tracklist opens over the cover.',
+    alt: 'A Boiler Room set on SoundCloud with its tracklist over the cover: songs with their covers and tempos, links to music services on one of them, and a glowing line over the waveform that shows how the tempo rises.',
+    src: 'soundcloud.webp',
+    width: 1800,
+    height: 1035,
+  },
+  {
+    title: 'YouTube',
+    caption:
+      'The tracklist sits next to the video, and the player gets a waveform.',
+    alt: 'The same set on YouTube, with the tracklist next to the video and a waveform with the BPM line in the player. The pointer is at 42:39, where the set is at 150 BPM.',
+    src: 'youtube.webp',
+    width: 1800,
+    height: 844,
+  },
+  {
+    title: 'Mixcloud',
+    caption: 'The line over the waveform follows the tempo of the set.',
+    alt: 'A Mixcloud show with the tracklist over its cover and the BPM line over its waveform. The line rises, drops and climbs again, to 146.5 BPM where the pointer is.',
+    src: 'mixcloud.webp',
+    width: 1800,
+    height: 1125,
+  },
+  {
+    title: 'Mac app',
+    caption: 'Drop in an audio or video file to get its tracklist.',
+    alt: 'The Mac app with the tracklist of a recording, every song with its tempo and start time. The song that plays is marked, and the player is at the bottom.',
+    src: 'app-light.webp',
+    srcDark: 'app-dark.webp',
+    width: 1800,
+    height: 1264,
+    kind: 'window',
+  },
+];
+
+const imagePath = (file: string) => `/projects/tracklister/${file}`;
 ---
 
 <BaseLayout title={pageTitle} description={description}>
   <NarrowPage pageTitle={pageTitle} breadcrumbs={breadcrumbs}>
     <div class="links">
-      <span>Coming soon to the Mac App Store</span>
+      <a href="/download/tracklister">Download for macOS</a>
       <a href="/projects/tracklister/privacy-policy">Privacy Policy</a>
     </div>
 
-    <a
-      class="screenshot-link"
-      href="/projects/tracklister/screenshot-1-dark.png"
-      onclick="this.href = this.querySelector('img').currentSrc"
-      target="_blank"
-      rel="noopener"
-    >
-      <picture>
-        <source
-          srcset="/projects/tracklister/screenshot-1-dark.png"
-          media="(prefers-color-scheme: dark)"
-        />
-        <img
-          class="screenshot"
-          src="/projects/tracklister/screenshot-1-light.png"
-          alt="Tracklister overview: drop a set onto the window, see every song with its start time and tempo, click a song to play the set from there, and copy the tracklist as plain text."
-          width="2880"
-          height="1800"
-          loading="lazy"
-        />
-      </picture>
-    </a>
-
     <p>
-      Find out what was played in a DJ set with Tracklister, a macOS app that
-      turns a recording into a tracklist. Drop a set onto the window and the app
-      listens through it, names each song with Shazam, and notes where it
-      starts. You can play the set and jump between songs while the list fills
-      in.
+      Find out what was played in a DJ set. Open one on SoundCloud, YouTube or
+      Mixcloud, and its tracklist appears on the page. For recordings on your
+      Mac, there is an app that does the same with a file.
     </p>
 
-    <h2>Key Features</h2>
+    {
+      screenshots.map((shot, index) => (
+        <figure class:list={['shot', shot.kind]}>
+          <a
+            class="screenshot-link"
+            href={imagePath(shot.src)}
+            onclick="this.href = this.querySelector('img').currentSrc"
+            target="_blank"
+            rel="noopener"
+          >
+            <picture>
+              {shot.srcDark && (
+                <source
+                  srcset={imagePath(shot.srcDark)}
+                  media="(prefers-color-scheme: dark)"
+                />
+              )}
+              <img
+                class="screenshot"
+                src={imagePath(shot.src)}
+                alt={shot.alt}
+                width={shot.width}
+                height={shot.height}
+                loading={index === 0 ? 'eager' : 'lazy'}
+              />
+            </picture>
+          </a>
+          <figcaption>
+            <strong>{shot.title}</strong> — {shot.caption}
+          </figcaption>
+        </figure>
+      ))
+    }
 
-    <ul>
-      <li>
-        <strong>Drag and Drop</strong> — Drop a recording onto the window, or choose
-        one from your Mac. Tracklister works with the audio and video files macOS
-        can play.
-      </li>
-      <li>
-        <strong>Timestamped Tracklist</strong> — The app listens to a slice of the
-        file every 30 seconds. Songs appear as they are identified, each with the
-        time it starts in the set.
-      </li>
-      <li>
-        <strong>Made for Mixes</strong> — DJs rarely play a song at its original speed.
-        Where a slice is not recognised, Tracklister tries again at other tempos,
-        and double-checks the songs it is less sure about.
-      </li>
-      <li>
-        <strong>Tempo of Each Song</strong> — See the BPM of every song in the list,
-        and hover over it to compare the original tempo with the one it was played
-        at.
-      </li>
-      <li>
-        <strong>Built-In Player</strong> — Click a song to play the set from there.
-        Skip between songs with the arrow keys or your keyboard's media keys, and
-        see which song is playing as the set moves on.
-      </li>
-      <li>
-        <strong>Copy and Share</strong> — Copy the whole tracklist as plain text,
-        one line per song with its timestamp, ready to paste into a description or
-        a comment. Copy a single song, or open it in Apple Music.
-      </li>
-    </ul>
-
-    <h2>How to Use</h2>
-
-    <ol>
-      <li>Open Tracklister.</li>
-      <li>
-        Drop a DJ set onto the window, or click <strong>Choose File…</strong>
-      </li>
-      <li>
-        Watch the songs appear. Click any of them to play the set from that
-        point.
-      </li>
-      <li>
-        Click <strong>Copy Tracklist</strong> to copy the list with its timestamps.
-      </li>
-    </ol>
-
-    <p>
-      <strong>Privacy & Permissions:</strong> Tracklister only reads the file you
-      give it. To name the songs, it sends short audio fingerprints to Apple's Shazam
-      service; the recording itself is not uploaded. No account is needed.
-    </p>
+    <h2>Good to Know</h2>
 
     <p>
       <strong>Requirements:</strong> macOS 14 or later and an internet connection.
     </p>
 
     <p>
-      Useful for DJs looking for the name of that one song, listeners who want
-      to know what they heard, and anyone publishing a set who needs a tracklist
-      to go with it.
+      <strong>Browsers:</strong> Safari, Chrome, Edge, Brave, Arc, Vivaldi, Opera
+      and Firefox. The extension needs the Mac app, which recognises the songs.
+    </p>
+
+    <p>
+      <strong>Privacy:</strong> The app sends short audio fingerprints to Apple's
+      Shazam to name the songs, never the recording itself. There is no account and
+      no tracking.
+    </p>
+
+    <p>
+      <strong>Important Note:</strong> Tracklister is an independent project. It is
+      not affiliated with SoundCloud, YouTube, Mixcloud, Shazam or Apple.
     </p>
   </NarrowPage>
 </BaseLayout>
+
+<style>
+  .shot {
+    margin: var(--spacing-lg) 0 var(--spacing-xl);
+  }
+
+  .shot img {
+    display: block;
+    box-sizing: border-box;
+  }
+
+  .shot figcaption {
+    margin-top: var(--spacing-xs);
+  }
+
+  /* This picture brings its own shape, so it gets no frame */
+  .window img {
+    padding: 0;
+    box-shadow: none;
+  }
+
+  /* The window's shadow is in the picture: lines the window itself up */
+  .window .screenshot-link {
+    margin-inline: -2.4%;
+  }
+</style>
