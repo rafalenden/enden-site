@@ -16,7 +16,7 @@ const breadcrumbs: Breadcrumb[] = [
 
 interface Screenshot {
   title: string;
-  caption: string;
+  text: string;
   alt: string;
   src: string;
   srcDark?: string;
@@ -28,7 +28,7 @@ interface Screenshot {
 const screenshots: Screenshot[] = [
   {
     title: 'SoundCloud',
-    caption: 'The tracklist opens over the cover.',
+    text: 'The tracklist appears over the cover, and a tempo line is added to the waveform.',
     alt: 'A Boiler Room set on SoundCloud with its tracklist over the cover: songs with their covers and tempos, links to music services on one of them, and a glowing line over the waveform that shows how the tempo rises.',
     src: 'soundcloud.webp',
     width: 1800,
@@ -36,24 +36,23 @@ const screenshots: Screenshot[] = [
   },
   {
     title: 'YouTube',
-    caption:
-      'The tracklist sits next to the video, and the player gets a waveform.',
-    alt: 'The same set on YouTube, with the tracklist next to the video and a waveform with the BPM line in the player. The pointer is at 42:39, where the set is at 150 BPM.',
+    text: 'The tracklist sits next to the video, and the player gets a waveform with a tempo line.',
+    alt: 'The same set on YouTube, with the tracklist next to the video and a waveform with the tempo line in the player. The pointer is at 42:39, where the set is at 150 BPM.',
     src: 'youtube.webp',
     width: 1800,
     height: 844,
   },
   {
     title: 'Mixcloud',
-    caption: 'The line over the waveform follows the tempo of the set.',
-    alt: 'A Mixcloud show with the tracklist over its cover and the BPM line over its waveform. The line rises, drops and climbs again, to 146.5 BPM where the pointer is.',
+    text: 'The tracklist appears over the cover, and a tempo line is added to the waveform.',
+    alt: 'A Mixcloud show with the tracklist over its cover and the tempo line over its waveform. The line rises, drops and climbs again, to 146.5 BPM where the pointer is.',
     src: 'mixcloud.webp',
     width: 1800,
     height: 1125,
   },
   {
     title: 'Mac app',
-    caption: 'Drop in an audio or video file to get its tracklist.',
+    text: 'Drop in an audio or video file to get its tracklist.',
     alt: 'The Mac app with the tracklist of a recording, every song with its tempo and start time. The song that plays is marked, and the player is at the bottom.',
     src: 'app-light.webp',
     srcDark: 'app-dark.webp',
@@ -81,7 +80,9 @@ const imagePath = (file: string) => `/projects/tracklister/${file}`;
 
     {
       screenshots.map((shot, index) => (
-        <figure class:list={['shot', shot.kind]}>
+        <section class:list={['shot', shot.kind]}>
+          <h2>{shot.title}</h2>
+          <p>{shot.text}</p>
           <a
             class="screenshot-link"
             href={imagePath(shot.src)}
@@ -106,10 +107,7 @@ const imagePath = (file: string) => `/projects/tracklister/${file}`;
               />
             </picture>
           </a>
-          <figcaption>
-            <strong>{shot.title}</strong> — {shot.caption}
-          </figcaption>
-        </figure>
+        </section>
       ))
     }
 
@@ -139,16 +137,12 @@ const imagePath = (file: string) => `/projects/tracklister/${file}`;
 
 <style>
   .shot {
-    margin: var(--spacing-lg) 0 var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
   }
 
   .shot img {
     display: block;
     box-sizing: border-box;
-  }
-
-  .shot figcaption {
-    margin-top: var(--spacing-xs);
   }
 
   /* This picture brings its own shape, so it gets no frame */
